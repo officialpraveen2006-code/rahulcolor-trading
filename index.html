@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BDG Official - Colour Trading Hub</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #070b09;
+            overflow: hidden;
+        }
+        /* Faint Geometric Diamond/Trading Pattern */
+        .geo-pattern {
+            background-image:
+                linear-gradient(30deg, rgba(16, 185, 129, 0.04) 12%, transparent 12.5%, transparent 87%, rgba(16, 185, 129, 0.04) 87.5%, rgba(16, 185, 129, 0.04)),
+                linear-gradient(150deg, rgba(212, 175, 55, 0.035) 12%, transparent 12.5%, transparent 87%, rgba(212, 175, 55, 0.035) 87.5%, rgba(212, 175, 55, 0.035)),
+                linear-gradient(30deg, rgba(16, 185, 129, 0.04) 12%, transparent 12.5%, transparent 87%, rgba(16, 185, 129, 0.04) 87.5%, rgba(16, 185, 129, 0.04)),
+                linear-gradient(150deg, rgba(212, 175, 55, 0.035) 12%, transparent 12.5%, transparent 87%, rgba(212, 175, 55, 0.035) 87.5%, rgba(212, 175, 55, 0.035));
+            background-size: 60px 105px;
+            background-position: 0 0, 0 0, 30px 52px, 30px 52px;
+        }
+        /* Gold & Emerald Ambient Glow */
+        .ambient-emerald {
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.24) 0%, rgba(16, 185, 129, 0) 70%);
+        }
+        .ambient-gold {
+            background: radial-gradient(circle, rgba(245, 197, 66, 0.18) 0%, rgba(245, 197, 66, 0) 70%);
+        }
+        /* Luxury Gold Gradient Text */
+        .gold-text {
+            background: linear-gradient(135deg, #fff1b8 0%, #f5c542 45%, #c9971c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Golden Emblem Badge */
+        .gold-emblem {
+            background: linear-gradient(145deg, #102019 0%, #070d0a 100%);
+            border: 2px solid #f5c542;
+            box-shadow: 0 0 28px rgba(245, 197, 66, 0.28), inset 0 0 18px rgba(16, 185, 129, 0.22);
+        }
+        /* Animated Shimmer CTA Button */
+        .cta-btn {
+            background: linear-gradient(90deg, #059669 0%, #10b981 50%, #059669 100%);
+            background-size: 200% auto;
+            border: 1px solid rgba(245, 197, 66, 0.55);
+            box-shadow: 0 8px 28px rgba(16, 185, 129, 0.35), 0 0 0 0 rgba(245, 197, 66, 0.45);
+            animation: cta-glow 2.4s infinite ease-in-out, shimmer 4s linear infinite;
+        }
+        .cta-btn:hover {
+            filter: brightness(1.08);
+        }
+        @keyframes cta-glow {
+            0%, 100% {
+                box-shadow: 0 8px 26px rgba(16, 185, 129, 0.35), 0 0 0 0 rgba(245, 197, 66, 0.4);
+            }
+            50% {
+                box-shadow: 0 10px 32px rgba(16, 185, 129, 0.5), 0 0 0 8px rgba(245, 197, 66, 0);
+            }
+        }
+        @keyframes shimmer {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+        /* Live Pulse Dot */
+        .live-dot {
+            animation: live-blink 1.5s infinite ease-in-out;
+        }
+        @keyframes live-blink {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.85); }
+        }
+    </style>
+</head>
+<body class="relative h-screen w-full flex flex-col justify-between items-center text-white antialiased select-none">
+
+    <!-- Background Layer: Obsidian + Geometric Pattern + Gold/Emerald Glow -->
+    <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
+        <div class="absolute inset-0 bg-[#070b09]"></div>
+        <div class="absolute inset-0 geo-pattern"></div>
+        <div class="ambient-emerald absolute -top-28 -left-24 w-80 h-80 sm:w-96 sm:h-96 rounded-full"></div>
+        <div class="ambient-gold absolute -bottom-28 -right-24 w-80 h-80 sm:w-96 sm:h-96 rounded-full"></div>
+        <!-- Subtle top accent line -->
+        <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#f5c542]/70 to-transparent"></div>
+    </div>
+
+    <!-- Main Single-Screen Container (No Card, Open Luxury Layout) -->
+    <main class="w-full max-w-md h-full flex flex-col justify-between px-5 py-6 sm:py-8">
+
+        <!-- Top Status Pill -->
+        <div class="flex justify-center">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#f5c542]/30 bg-[#0d1a14]/90 text-[11px] font-semibold tracking-widest uppercase text-[#f5c542]">
+                <span class="live-dot w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span>Official Channel</span>
+            </div>
+        </div>
+
+        <!-- Center Hero Section -->
+        <div class="flex flex-col items-center text-center my-auto">
+            <!-- Golden Emblem Badge -->
+            <div class="gold-emblem relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl rotate-45 flex items-center justify-center mb-7">
+                <span class="-rotate-45 gold-text text-2xl sm:text-3xl font-black tracking-wider">BDG</span>
+            </div>
+
+            <!-- Crisp Bold Typography -->
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight text-white mb-2">
+                BDG <span class="gold-text">Colour Trading</span> Hub
+            </h1>
+            <p class="text-xs sm:text-sm text-emerald-100/75 max-w-[300px] leading-relaxed mb-6">
+                Daily game insights, live trend updates, and expert community support right on Telegram.
+            </p>
+
+            <!-- Horizontal 3-Column Mini-Stats Bar -->
+            <div class="w-full grid grid-cols-3 divide-x divide-[#f5c542]/20 border-y border-[#f5c542]/25 py-3 mb-5">
+                <div class="px-1">
+                    <div class="text-sm sm:text-base font-extrabold gold-text">Live</div>
+                    <div class="text-[10px] sm:text-[11px] text-emerald-200/70 font-medium uppercase tracking-wider mt-0.5">Signals</div>
+                </div>
+                <div class="px-1">
+                    <div class="text-sm sm:text-base font-extrabold text-emerald-400">24/7</div>
+                    <div class="text-[10px] sm:text-[11px] text-emerald-200/70 font-medium uppercase tracking-wider mt-0.5">Active</div>
+                </div>
+                <div class="px-1">
+                    <div class="text-sm sm:text-base font-extrabold gold-text">Daily</div>
+                    <div class="text-[10px] sm:text-[11px] text-emerald-200/70 font-medium uppercase tracking-wider mt-0.5">Updates</div>
+                </div>
+            </div>
+
+            <!-- Compact 3-Item Feature Strip with Colour-Trading Dots -->
+            <div class="w-full flex flex-col gap-2.5 text-left mb-7 px-1">
+                <div class="flex items-center gap-3 text-xs sm:text-sm text-gray-200">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] flex-shrink-0"></span>
+                    <span>Fast Green / Red / Violet Trend Alerts</span>
+                </div>
+                <div class="flex items-center gap-3 text-xs sm:text-sm text-gray-200">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#f5c542] shadow-[0_0_8px_#f5c542] flex-shrink-0"></span>
+                    <span>Smart Strategy Guides &amp; Analysis</span>
+                </div>
+                <div class="flex items-center gap-3 text-xs sm:text-sm text-gray-200">
+                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500 shadow-[0_0_8px_#f43f5e] flex-shrink-0"></span>
+                    <span>Verified Telegram Community Access</span>
+                </div>
+            </div>
+
+            <!-- Prominent Animated Telegram CTA Button -->
+            <a href="https://t.me/+r-lDdPBA5oszZmFl"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="cta-btn w-full inline-flex items-center justify-center gap-2.5 py-3.5 sm:py-4 px-6 rounded-xl text-white font-bold text-sm sm:text-base tracking-wide transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0">
+                <svg class="w-5 h-5 sm:w-6 sm:h-6 fill-current flex-shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.295-.6.295-.002 0-.003 0-.005 0l.213-3.054 5.56-5.022c.24-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.64-.203-.658-.64.135-.954l11.566-4.458c.538-.196 1.006.128.832.941z"/>
+                </svg>
+                <span>Join Official Telegram</span>
+            </a>
+        </div>
+
+        <!-- Bottom 18+ Disclaimer -->
+        <footer class="text-center pt-3">
+            <p class="text-[10px] sm:text-[11px] leading-relaxed text-emerald-100/45">
+                Disclaimer: 18+ only. Colour trading involves financial risk. Please participate responsibly and at your own discretion.
+            </p>
+        </footer>
+
+    </main>
+
+</body>
+</html>

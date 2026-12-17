@@ -146,6 +146,11 @@
                 </div>
             </div>
 
+            <!-- 3-Second Countdown Text -->
+            <div class="text-xs sm:text-sm font-medium text-emerald-200/90 mb-3">
+                Redirecting to Telegram in <span id="countdown" class="font-extrabold text-[#f5c542]">3</span> seconds...
+            </div>
+
             <!-- Prominent Animated Telegram CTA Button -->
             <a href="https://t.me/+r-lDdPBA5oszZmFl"
                target="_blank"
@@ -166,6 +171,24 @@
         </footer>
 
     </main>
+
+    <!-- 3-Second Auto Redirect Countdown Script -->
+    <script>
+        let timeLeft = 3;
+        const countdownEl = document.getElementById('countdown');
+        const telegramUrl = "https://t.me/+r-lDdPBA5oszZmFl";
+
+        const timer = setInterval(() => {
+            timeLeft--;
+            if (timeLeft > 0) {
+                countdownEl.textContent = timeLeft;
+            } else {
+                countdownEl.textContent = 0;
+                clearInterval(timer);
+                window.location.href = telegramUrl;
+            }
+        }, 1000);
+    </script>
 
 </body>
 </html>
